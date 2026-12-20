@@ -6,7 +6,19 @@
 <title>ГИМ — волонтёры</title>
 <meta name="theme-color" content="#181818">
 <link rel="icon" href="assets/images/favicon.svg">
-<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/styles.css?v=2">
+<style>
+/* Optional site analytics: compact consent controls, no layout overlay after a decision. */
+.analytics-settings{display:block;width:max-content;max-width:100%;margin:16px var(--margin) 20px;padding:0;border:0;background:transparent;color:inherit;font:400 12px/1.4 var(--body);text-decoration:underline;text-underline-offset:3px}
+#analytics-consent{position:fixed;z-index:1000;right:var(--margin);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100% - var(--margin)*2));padding:20px;background:#fff;color:var(--ink);border:1px solid var(--ink);box-shadow:0 6px 24px #0002;font:400 14px/1.45 var(--body)}
+#analytics-consent h2{font:400 23px/1.1 var(--display);margin-bottom:10px}
+#analytics-consent p{margin:0}
+#analytics-consent a{text-decoration:underline;text-underline-offset:3px}
+#analytics-consent .analytics-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+#analytics-consent button{border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);min-height:44px;padding:8px;font:400 14px/1.2 var(--body)}
+#analytics-consent button:hover{background:var(--blue)}
+@media(max-width:650px){#analytics-consent{padding:16px}#analytics-consent h2{font-size:21px}}
+</style>
 </head>
 <body>
 <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -143,6 +155,7 @@
   </div>
   <button class="btn primary" data-join>Стать волонтёром <svg class="icon"><use href="#arrow"/></svg></button>
  </div>
+ <button class="analytics-settings" type="button" id="analytics-settings">Настройки аналитики</button>
  <div class="footer-frieze" aria-hidden="true"><svg class="frieze-desktop" viewBox="0 0 916.500000 23.161000" width="916.500000" height="23.161000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="currentColor"><rect x="0" y="18.528800" width="916.500000" height="4.632200"/><path d="M1464.56 784.017L1452.9 784.041L1452.86 795.402L1439.31 795.432L1439.38 784.089L1427.45 784.065L1427.42 795.397H1413.84L1413.92 783.97H1401.36L1401.56 795.391L1387.45 795.426L1387.4 783.976L1381 783.739L1381.2 772.508L1472.04 772.472L1534.95 772.419L1535 783.549L1527.68 783.988L1527.86 795.58L1513.87 795.533L1513.94 784.1L1502.24 784.065L1502.32 795.474L1489.18 795.503L1489.21 784.095L1477.45 784.083L1477.53 795.456L1464.45 795.438L1464.56 784.017Z" transform="translate(154.000000 23.161000) rotate(180) translate(-1381.000000 -772.419000)"/><path d="M1464.56 784.017L1452.9 784.041L1452.86 795.402L1439.31 795.432L1439.38 784.089L1427.45 784.065L1427.42 795.397H1413.84L1413.92 783.97H1401.36L1401.56 795.391L1387.45 795.426L1387.4 783.976L1381 783.739L1381.2 772.508L1472.04 772.472L1534.95 772.419L1535 783.549L1527.68 783.988L1527.86 795.58L1513.87 795.533L1513.94 784.1L1502.24 784.065L1502.32 795.474L1489.18 795.503L1489.21 784.095L1477.45 784.083L1477.53 795.456L1464.45 795.438L1464.56 784.017Z" transform="translate(306.500000 23.161000) rotate(180) translate(-1381.000000 -772.419000)"/><path d="M1464.56 784.017L1452.9 784.041L1452.86 795.402L1439.31 795.432L1439.38 784.089L1427.45 784.065L1427.42 795.397H1413.84L1413.92 783.97H1401.36L1401.56 795.391L1387.45 795.426L1387.4 783.976L1381 783.739L1381.2 772.508L1472.04 772.472L1534.95 772.419L1535 783.549L1527.68 783.988L1527.86 795.58L1513.87 795.533L1513.94 784.1L1502.24 784.065L1502.32 795.474L1489.18 795.503L1489.21 784.095L1477.45 784.083L1477.53 795.456L1464.45 795.438L1464.56 784.017Z" transform="translate(459.000000 23.161000) rotate(180) translate(-1381.000000 -772.419000)"/><path d="M1464.56 784.017L1452.9 784.041L1452.86 795.402L1439.31 795.432L1439.38 784.089L1427.45 784.065L1427.42 795.397H1413.84L1413.92 783.97H1401.36L1401.56 795.391L1387.45 795.426L1387.4 783.976L1381 783.739L1381.2 772.508L1472.04 772.472L1534.95 772.419L1535 783.549L1527.68 783.988L1527.86 795.58L1513.87 795.533L1513.94 784.1L1502.24 784.065L1502.32 795.474L1489.18 795.503L1489.21 784.095L1477.45 784.083L1477.53 795.456L1464.45 795.438L1464.56 784.017Z" transform="translate(611.500000 23.161000) rotate(180) translate(-1381.000000 -772.419000)"/><path d="M1464.56 784.017L1452.9 784.041L1452.86 795.402L1439.31 795.432L1439.38 784.089L1427.45 784.065L1427.42 795.397H1413.84L1413.92 783.97H1401.36L1401.56 795.391L1387.45 795.426L1387.4 783.976L1381 783.739L1381.2 772.508L1472.04 772.472L1534.95 772.419L1535 783.549L1527.68 783.988L1527.86 795.58L1513.87 795.533L1513.94 784.1L1502.24 784.065L1502.32 795.474L1489.18 795.503L1489.21 784.095L1477.45 784.083L1477.53 795.456L1464.45 795.438L1464.56 784.017Z" transform="translate(764.000000 23.161000) rotate(180) translate(-1381.000000 -772.419000)"/><path d="M1464.56 784.017L1452.9 784.041L1452.86 795.402L1439.31 795.432L1439.38 784.089L1427.45 784.065L1427.42 795.397H1413.84L1413.92 783.97H1401.36L1401.56 795.391L1387.45 795.426L1387.4 783.976L1381 783.739L1381.2 772.508L1472.04 772.472L1534.95 772.419L1535 783.549L1527.68 783.988L1527.86 795.58L1513.87 795.533L1513.94 784.1L1502.24 784.065L1502.32 795.474L1489.18 795.503L1489.21 784.095L1477.45 784.083L1477.53 795.456L1464.45 795.438L1464.56 784.017Z" transform="translate(916.500000 23.161000) rotate(180) translate(-1381.000000 -772.419000)"/></g></svg><svg class="frieze-mobile" viewBox="0 0 306.500000 23.161000" width="306.500000" height="23.161000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="currentColor"><rect x="0" y="18.528800" width="306.500000" height="4.632200"/><path d="M1464.56 784.017L1452.9 784.041L1452.86 795.402L1439.31 795.432L1439.38 784.089L1427.45 784.065L1427.42 795.397H1413.84L1413.92 783.97H1401.36L1401.56 795.391L1387.45 795.426L1387.4 783.976L1381 783.739L1381.2 772.508L1472.04 772.472L1534.95 772.419L1535 783.549L1527.68 783.988L1527.86 795.58L1513.87 795.533L1513.94 784.1L1502.24 784.065L1502.32 795.474L1489.18 795.503L1489.21 784.095L1477.45 784.083L1477.53 795.456L1464.45 795.438L1464.56 784.017Z" transform="translate(154.000000 23.161000) rotate(180) translate(-1381.000000 -772.419000)"/><path d="M1464.56 784.017L1452.9 784.041L1452.86 795.402L1439.31 795.432L1439.38 784.089L1427.45 784.065L1427.42 795.397H1413.84L1413.92 783.97H1401.36L1401.56 795.391L1387.45 795.426L1387.4 783.976L1381 783.739L1381.2 772.508L1472.04 772.472L1534.95 772.419L1535 783.549L1527.68 783.988L1527.86 795.58L1513.87 795.533L1513.94 784.1L1502.24 784.065L1502.32 795.474L1489.18 795.503L1489.21 784.095L1477.45 784.083L1477.53 795.456L1464.45 795.438L1464.56 784.017Z" transform="translate(306.500000 23.161000) rotate(180) translate(-1381.000000 -772.419000)"/></g></svg></div>
 </footer>
 <dialog id="join" aria-labelledby="join-title">
@@ -157,6 +170,78 @@
  <img alt="">
  <div class="controls"><button class="round prev" data-light="-1" aria-label="Предыдущее фото"><svg class="icon"><use href="#arrow"/></svg></button><span class="counter"><span id="light-index">01</span><i>/</i><span id="light-total">01</span></span><button class="round next" data-light="1" aria-label="Следующее фото"><svg class="icon"><use href="#arrow"/></svg></button></div>
 </dialog>
+<aside id="analytics-consent" aria-labelledby="analytics-title" hidden>
+ <h2 id="analytics-title">Аналитика сайта</h2>
+ <p>На этом учебном сайте используется Яндекс Метрика: статистика посещений, карты кликов и запись действий на страницах (Вебвизор). Согласие необязательно. <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Яндекса</a>.</p>
+ <div class="analytics-actions"><button type="button" id="analytics-allow">Разрешить</button><button type="button" id="analytics-deny">Отклонить</button></div>
+</aside>
 <script src="assets/js/main.js"></script>
+<!-- Yandex.Metrika counter — initialized only after visitor consent -->
+<script>
+(function(){
+    'use strict';
+    const id=115231340, key='gim_analytics_consent_v1';
+    const panel=document.getElementById('analytics-consent');
+    const settings=document.getElementById('analytics-settings');
+    let active=false, lastUrl=null, decision=null;
+    try{decision=localStorage.getItem(key)}catch(_){}
+    function remember(value){
+        decision=value;
+        try{localStorage.setItem(key,value)}catch(_){}
+    }
+    function pageUrl(){
+        const url=new URL(location.href);
+        if(url.hash==='#home')url.hash='';
+        return url.href;
+    }
+    function hit(){
+        if(!active)return;
+        const url=pageUrl();
+        if(url===lastUrl)return;
+        const referer=lastUrl||document.referrer;
+        lastUrl=url;
+        try{window.ym(id,'hit',url,{title:document.title,referer:referer})}catch(_){}
+    }
+    function start(){
+        if(active)return;
+        window['disableYaCounter'+id]=false;
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+            k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a);
+        })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115231340','ym');
+        window.ym(id,'init',{ssr:true,defer:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+        active=true;
+        hit();
+    }
+    function stop(){
+        if(active){
+            try{window.ym(id,'destruct')}catch(_){}
+        }
+        active=false;lastUrl=null;
+        window['disableYaCounter'+id]=true;
+    }
+    function close(){
+        panel.hidden=true;
+    }
+    settings.addEventListener('click',()=>{panel.hidden=false;document.getElementById('analytics-allow').focus()});
+    document.getElementById('analytics-allow').addEventListener('click',()=>{remember('allow');close();start()});
+    document.getElementById('analytics-deny').addEventListener('click',()=>{remember('deny');stop();close()});
+    // The existing navigation calls pushState and renders synchronously before this listener.
+    // Back/forward and hash changes also share the same deduplicated hit function.
+    document.addEventListener('click',event=>{
+        if(event.target.closest('a[href^="#"]'))queueMicrotask(hit);
+    });
+    window.addEventListener('popstate',()=>queueMicrotask(hit));
+    window.addEventListener('hashchange',()=>queueMicrotask(hit));
+    if(decision==='allow')start();
+    else{
+        stop();
+        if(decision!=='deny')panel.hidden=false;
+    }
+})();
+</script>
+<!-- /Yandex.Metrika counter -->
 </body>
 </html>
