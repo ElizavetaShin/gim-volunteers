@@ -172,19 +172,23 @@
 </dialog>
 <aside id="analytics-consent" aria-labelledby="analytics-title" hidden>
  <h2 id="analytics-title">Аналитика сайта</h2>
- <p>На этом учебном сайте используется Яндекс Метрика: статистика посещений, карты кликов и запись действий на страницах (Вебвизор). Согласие необязательно. <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Яндекса</a>.</p>
+ <p>На этом учебном сайте используются Яндекс Метрика и VK (Top.Mail.Ru) для статистики посещений и оценки переходов, а также Вебвизор для записи действий на страницах. Согласие необязательно. <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener noreferrer">Яндекс</a> · <a href="https://top.mail.ru/help/ru/rating" target="_blank" rel="noopener noreferrer">О счётчике VK</a>.</p>
  <div class="analytics-actions"><button type="button" id="analytics-allow">Разрешить</button><button type="button" id="analytics-deny">Отклонить</button></div>
 </aside>
 <script src="assets/js/main.js"></script>
-<!-- Yandex.Metrika counter — initialized only after visitor consent -->
+<!-- Yandex.Metrika counter and Top.Mail.Ru counter — initialized only after visitor consent -->
 <script>
 (function(){
     'use strict';
-    const id=115231340, key='gim_analytics_consent_v1';
+    const id=115231340, vkId='3830449', key='gim_analytics_consent_v2';
     const panel=document.getElementById('analytics-consent');
     const settings=document.getElementById('analytics-settings');
     let active=false, lastUrl=null, decision=null;
-    try{decision=localStorage.getItem(key)}catch(_){}
+    try{
+        decision=localStorage.getItem(key);
+        // A previous refusal remains valid. Previous permission did not cover VK.
+        if(!decision&&localStorage.getItem('gim_analytics_consent_v1')==='deny')decision='deny';
+    }catch(_){}
     function remember(value){
         decision=value;
         try{localStorage.setItem(key,value)}catch(_){}
@@ -201,6 +205,8 @@
         const referer=lastUrl||document.referrer;
         lastUrl=url;
         try{window.ym(id,'hit',url,{title:document.title,referer:referer})}catch(_){}
+        // Queue API works even while the Top.Mail.Ru script is loading.
+        try{(window._tmr=window._tmr||[]).push({id:vkId,type:'pageView',url:url,referrer:referer,start:Date.now()})}catch(_){}
     }
     function start(){
         if(active)return;
@@ -214,6 +220,15 @@
         window.ym(id,'init',{ssr:true,defer:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
         active=true;
         hit();
+        // Top.Mail.Ru counter (VK pixel), using the provided asynchronous loader.
+        (function(d,w,id){
+            if(d.getElementById(id))return;
+            var ts=d.createElement('script');ts.type='text/javascript';ts.async=true;ts.id=id;
+            ts.src='https://top-fwz1.mail.ru/js/code.js';
+            var f=function(){var script=d.getElementsByTagName('script')[0];script.parentNode.insertBefore(ts,script)};
+            if(w.opera=='[object Opera]'&&d.readyState==='loading')d.addEventListener('DOMContentLoaded',f,false);
+            else f();
+        })(document,window,'tmr-code');
     }
     function stop(){
         if(active){
@@ -227,7 +242,12 @@
     }
     settings.addEventListener('click',()=>{panel.hidden=false;document.getElementById('analytics-allow').focus()});
     document.getElementById('analytics-allow').addEventListener('click',()=>{remember('allow');close();start()});
-    document.getElementById('analytics-deny').addEventListener('click',()=>{remember('deny');stop();close()});
+    document.getElementById('analytics-deny').addEventListener('click',()=>{
+        const wasActive=active;
+        remember('deny');stop();close();
+        // Reload after revocation so neither third-party script remains on the page.
+        if(wasActive)location.reload();
+    });
     // The existing navigation calls pushState and renders synchronously before this listener.
     // Back/forward and hash changes also share the same deduplicated hit function.
     document.addEventListener('click',event=>{
@@ -242,6 +262,6 @@
     }
 })();
 </script>
-<!-- /Yandex.Metrika counter -->
+<!-- /Yandex.Metrika counter and Top.Mail.Ru counter -->
 </body>
 </html>
