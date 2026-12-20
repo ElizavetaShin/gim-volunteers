@@ -881,7 +881,7 @@ h1[tabindex="-1"]:focus,article[tabindex="-1"]:focus{outline:none}
  .header-grid #nav a{padding:8px 0;white-space:nowrap;letter-spacing:normal}
  .site-header .header-cta{grid-column:7/-1;grid-row:1;justify-self:end;position:relative;
   width:var(--header-join-width);max-width:none;height:clamp(42px,3.0625vw,49px);min-height:0;
-  padding:0 12px;border-radius:10px;justify-content:center;text-align:center;
+  padding:0 12px;border-radius:0;justify-content:center;text-align:center;
   color:#fff;background:var(--red);border-color:var(--red);
   font:400 clamp(13px,1.25vw,20px)/1.15 var(--display)}
  .menu{display:none}
@@ -935,7 +935,7 @@ h1[tabindex="-1"]:focus,article[tabindex="-1"]:focus{outline:none}
  .site-header .menu{display:grid;place-items:center}
  #nav{text-transform:uppercase}
  #nav a{padding-inline:var(--margin);margin-inline:calc(-1 * var(--margin))}
- #nav .mobile-nav-cta{border-radius:10px;justify-content:center;text-transform:none;font-family:var(--display);font-size:20px}
+ #nav .mobile-nav-cta{border-radius:0;justify-content:center;text-transform:none;font-family:var(--display);font-size:20px}
 }
 @media(max-width:650px){.site-header .brand .brand-emblem,.site-header .brand svg:first-child{width:35px}}
 /* Major horizontal rules extend to both viewport edges. Local card/list dividers
